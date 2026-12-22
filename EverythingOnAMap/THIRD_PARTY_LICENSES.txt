@@ -1,0 +1,33 @@
+FastTravelPlus, by Reynbow
+https://github.com/Reynbow/FastTravelPlus
+https://www.nexusmods.com/controlresonant/mods/75
+
+Two parts of this mod come from FastTravelPlus:
+  - EverythingOnAMap.dll: the part that adds a script to the game's interface is closely adapted from it
+    (how the hook is placed and shared with other mods, how the interface script is extended, and how the
+    script talks to the DLL). The released FastTravelPlus DLL was disassembled to understand it, then that
+    part was rewritten for this mod.
+  - EverythingOnAMap.js: some small helper functions are the same or nearly the same.
+The points, the panel, the progress read from the save and the crosshair snapping do not come from it.
+
+MIT License
+
+Copyright (c) 2026 Reynbow
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

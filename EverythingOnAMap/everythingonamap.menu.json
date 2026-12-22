@@ -1,0 +1,743 @@
+{
+ "schemaVersion": 1,
+ "id": "cartecomplete",
+ "name": "Everything On a Map",
+ "version": "1.0.0",
+ "dll": "EverythingOnAMap.dll",
+ "options": [
+  {
+   "id": "map_on",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Points on the map",
+    "zh-Hans": "地图上的标记点",
+    "zh-Hant": "地圖上的標記點"
+   },
+   "description": {
+    "en": "Shows the points on the game's map. The \"Everything On a Map\" button at the bottom of the map opens the filters and your progress. What is done is read from your latest save; a double-click marks a point by hand.",
+    "zh-Hans": "在游戏地图上显示标记点。地图底部的“Everything On a Map”按钮可打开筛选与进度。已完成的内容从你最近的存档读取；双击可手动标记一个点。",
+    "zh-Hant": "在遊戲地圖上顯示標記點。地圖底部的「Everything On a Map」按鈕可開啟篩選與進度。已完成的內容從你最近的存檔讀取；按兩下可手動標記一個點。"
+   }
+  },
+  {
+   "id": "found",
+   "type": "choice",
+   "default": 1,
+   "label": {
+    "en": "Points already done (map)",
+    "zh-Hans": "已完成的点（地图）",
+    "zh-Hant": "已完成的點（地圖）"
+   },
+   "description": {
+    "en": "What happens on the map to points already done, from your save or your own marks. The radar never shows them.",
+    "zh-Hans": "根据存档或手动标记已完成的点在地图上的显示方式。雷达上从不显示它们。",
+    "zh-Hant": "根據存檔或手動標記已完成的點在地圖上的顯示方式。雷達上從不顯示它們。"
+   },
+   "choices": [
+    {
+     "value": 0,
+     "label": {
+      "en": "Normal",
+      "zh-Hans": "正常",
+      "zh-Hant": "正常"
+     }
+    },
+    {
+     "value": 1,
+     "label": {
+      "en": "Faded",
+      "zh-Hans": "淡化",
+      "zh-Hant": "淡化"
+     }
+    },
+    {
+     "value": 2,
+     "label": {
+      "en": "Hidden",
+      "zh-Hans": "隐藏",
+      "zh-Hant": "隱藏"
+     }
+    }
+   ]
+  },
+  {
+   "id": "later_on",
+   "type": "toggle",
+   "default": false,
+   "label": {
+    "en": "Points not available yet (map)",
+    "zh-Hans": "尚不可用的点（地图）",
+    "zh-Hant": "尚不可用的點（地圖）"
+   },
+   "description": {
+    "en": "Also shows on the map, faded, the points the game has not placed yet or not in this playthrough: souvenirs that arrive after a quest, lobby items after the middle of the story, New Game+ items (never counted in the progress).",
+    "zh-Hans": "同时在地图上以淡化方式显示游戏尚未放置或本周目没有的点：任务后出现的纪念品、剧情过半后的大厅物品、新游戏+物品（从不计入进度）。",
+    "zh-Hant": "同時在地圖上以淡化方式顯示遊戲尚未放置或本次遊玩沒有的點：任務後出現的紀念品、劇情過半後的大廳物品、二周目物品（從不計入進度）。"
+   }
+  },
+  {
+   "id": "size",
+   "type": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 200,
+   "step": 10,
+   "label": {
+    "en": "Size on the map",
+    "zh-Hans": "地图上的大小",
+    "zh-Hant": "地圖上的大小"
+   },
+   "description": {
+    "en": "Size of the points on the map, in percent.",
+    "zh-Hans": "地图上标记点的大小（百分比）。",
+    "zh-Hant": "地圖上標記點的大小（百分比）。"
+   }
+  },
+  {
+   "id": "h_radar",
+   "type": "heading",
+   "label": {
+    "en": "On the radar - needs RadarPlus",
+    "zh-Hans": "雷达上 - 需要 RadarPlus",
+    "zh-Hant": "雷達上 - 需要 RadarPlus"
+   }
+  },
+  {
+   "id": "radar_on",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Points on the radar",
+    "zh-Hans": "雷达上的标记点",
+    "zh-Hant": "雷達上的標記點"
+   },
+   "description": {
+    "en": "Shows nearby points on the radar. Needs the RadarPlus mod; its range, shape and rotation are followed.",
+    "zh-Hans": "在雷达上显示附近的标记点。需要 RadarPlus 模组，并遵循其范围、形状和旋转设置。",
+    "zh-Hant": "在雷達上顯示附近的標記點。需要 RadarPlus 模組，並遵循其範圍、形狀和旋轉設定。"
+   }
+  },
+  {
+   "id": "radar_size",
+   "type": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 200,
+   "step": 10,
+   "label": {
+    "en": "Size on the radar",
+    "zh-Hans": "雷达上的大小",
+    "zh-Hant": "雷達上的大小"
+   },
+   "description": {
+    "en": "Size of the points on the radar, in percent. Needs the RadarPlus mod.",
+    "zh-Hans": "雷达上标记点的大小（百分比）。需要 RadarPlus 模组。",
+    "zh-Hant": "雷達上標記點的大小（百分比）。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "radar_far",
+   "type": "slider",
+   "default": 300,
+   "min": 0,
+   "max": 1000,
+   "step": 50,
+   "label": {
+    "en": "Distance on the radar edge",
+    "zh-Hans": "雷达边缘距离",
+    "zh-Hant": "雷達邊緣距離"
+   },
+   "description": {
+    "en": "Points out of radar range are shown on its edge, in their direction, up to this distance in metres (the 12 closest). 0: never. Needs the RadarPlus mod.",
+    "zh-Hans": "超出雷达范围的点会按方向显示在雷达边缘，最远到此距离（米，最近的 12 个）。0：从不显示。需要 RadarPlus 模组。",
+    "zh-Hant": "超出雷達範圍的點會按方向顯示在雷達邊緣，最遠到此距離（公尺，最近的 12 個）。0：從不顯示。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "radar_height",
+   "type": "slider",
+   "default": 40,
+   "min": 5,
+   "max": 100,
+   "step": 5,
+   "label": {
+    "en": "Height difference (radar and world)",
+    "zh-Hans": "高度差（雷达和世界）",
+    "zh-Hant": "高度差（雷達和世界）"
+   },
+   "description": {
+    "en": "The radar and the world markers ignore points higher or lower than this distance, in metres. Needs the RadarPlus mod.",
+    "zh-Hans": "雷达和世界标记会忽略高度差超过此距离（米）的点。需要 RadarPlus 模组。",
+    "zh-Hant": "雷達和世界標記會忽略高度差超過此距離（公尺）的點。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "h_world",
+   "type": "heading",
+   "label": {
+    "en": "In the world - needs RadarPlus",
+    "zh-Hans": "世界中 - 需要 RadarPlus",
+    "zh-Hant": "世界中 - 需要 RadarPlus"
+   }
+  },
+  {
+   "id": "world_on",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Markers in the world",
+    "zh-Hans": "世界中的标记",
+    "zh-Hant": "世界中的標記"
+   },
+   "description": {
+    "en": "Shows nearby points at their place in the world, with the distance. Needs the RadarPlus mod.",
+    "zh-Hans": "在世界中的实际位置显示附近的点及距离。需要 RadarPlus 模组。",
+    "zh-Hant": "在世界中的實際位置顯示附近的點及距離。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "world_range",
+   "type": "slider",
+   "default": 80,
+   "min": 10,
+   "max": 300,
+   "step": 10,
+   "label": {
+    "en": "Distance (world)",
+    "zh-Hans": "距离（世界）",
+    "zh-Hant": "距離（世界）"
+   },
+   "description": {
+    "en": "Maximum distance of the markers in the world, in metres. Needs the RadarPlus mod.",
+    "zh-Hans": "世界标记的最大距离（米）。需要 RadarPlus 模组。",
+    "zh-Hant": "世界標記的最大距離（公尺）。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "world_max",
+   "type": "slider",
+   "default": 12,
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "label": {
+    "en": "Maximum number (world)",
+    "zh-Hans": "最大数量（世界）",
+    "zh-Hant": "最大數量（世界）"
+   },
+   "description": {
+    "en": "Only the closest points are shown. Needs the RadarPlus mod.",
+    "zh-Hans": "仅显示最近的点。需要 RadarPlus 模组。",
+    "zh-Hant": "僅顯示最近的點。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "world_combat",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "World markers in combat",
+    "zh-Hans": "战斗中的世界标记",
+    "zh-Hant": "戰鬥中的世界標記"
+   },
+   "description": {
+    "en": "Keeps the world markers on screen during fights. Needs the RadarPlus mod.",
+    "zh-Hans": "战斗期间保持显示世界标记。需要 RadarPlus 模组。",
+    "zh-Hant": "戰鬥期間保持顯示世界標記。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "world_zone",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "World markers: current area only",
+    "zh-Hans": "世界标记：仅当前区域",
+    "zh-Hant": "世界標記：僅目前區域"
+   },
+   "description": {
+    "en": "Shows in the world only the points of the large area you are in. Needs the RadarPlus mod.",
+    "zh-Hans": "仅在世界中显示你所在大区域的点。需要 RadarPlus 模组。",
+    "zh-Hant": "僅在世界中顯示你所在大區域的點。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "world_size",
+   "type": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 200,
+   "step": 10,
+   "label": {
+    "en": "Size (world)",
+    "zh-Hans": "大小（世界）",
+    "zh-Hant": "大小（世界）"
+   },
+   "description": {
+    "en": "Size of the markers in the world, in percent. Needs the RadarPlus mod.",
+    "zh-Hans": "世界标记的大小（百分比）。需要 RadarPlus 模组。",
+    "zh-Hant": "世界標記的大小（百分比）。需要 RadarPlus 模組。"
+   }
+  },
+  {
+   "id": "h_cat",
+   "type": "heading",
+   "label": {
+    "en": "Categories",
+    "zh-Hans": "类别",
+    "zh-Hant": "類別"
+   }
+  },
+  {
+   "id": "cat_doc",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Document",
+    "zh-Hans": "文件",
+    "zh-Hant": "文件"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_audio",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Audio recording",
+    "zh-Hans": "录音",
+    "zh-Hant": "錄音"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_video",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Video",
+    "zh-Hans": "视频",
+    "zh-Hant": "影片"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_photo",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Image",
+    "zh-Hans": "图片",
+    "zh-Hant": "圖片"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_grand_coffre",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Large Resource Crate",
+    "zh-Hans": "大型资源货箱",
+    "zh-Hant": "大型資源箱"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_petit_coffre",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Small Resource Crate",
+    "zh-Hans": "小型战利品箱",
+    "zh-Hant": "小型戰利品箱"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_habit",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Outfit",
+    "zh-Hans": "服装",
+    "zh-Hant": "套裝"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_artefact",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Artifact",
+    "zh-Hans": "奇物",
+    "zh-Hant": "護符"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_distributeur",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Hiss Vending Machine",
+    "zh-Hans": "希斯自动售货机",
+    "zh-Hant": "嘶嘯販賣機"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_voyage",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Fast Travel Door",
+    "zh-Hans": "传送点",
+    "zh-Hant": "傳送門"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_tour",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Map Kit",
+    "zh-Hans": "测绘塔",
+    "zh-Hant": "製圖塔"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_capteur",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Map Kit antenna",
+    "zh-Hans": "塔天线",
+    "zh-Hant": "塔天線"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_gravite",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Gravity Well",
+    "zh-Hans": "重力井",
+    "zh-Hant": "重力井"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_porte",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Ability Barrier",
+    "zh-Hans": "技能门",
+    "zh-Hant": "技能門"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_arcade",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Challenge",
+    "zh-Hans": "挑战",
+    "zh-Hant": "挑戰"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_chien",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Dog",
+    "zh-Hans": "狗",
+    "zh-Hant": "狗"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_polaroid",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Camera",
+    "zh-Hans": "相机",
+    "zh-Hant": "相機"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_taxi",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Taxi",
+    "zh-Hans": "出租车",
+    "zh-Hant": "計程車"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_carnet",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Sketchbook",
+    "zh-Hans": "速写本",
+    "zh-Hant": "素描本"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_objet_dessin",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Object to bring back (sketch)",
+    "zh-Hans": "需带回的物品（速写）",
+    "zh-Hant": "需帶回的物品（素描）"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_instantane",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Instant photo",
+    "zh-Hans": "拍立得照片",
+    "zh-Hant": "拍立得照片"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_jouet",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Dog toy",
+    "zh-Hans": "狗玩具",
+    "zh-Hant": "狗玩具"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_essai",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Testing Facility",
+    "zh-Hans": "试验设施",
+    "zh-Hant": "測試設施"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_secret",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Secret",
+    "zh-Hans": "秘密",
+    "zh-Hant": "機密"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_pope",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "Pope's Research",
+    "zh-Hans": "波普的研究",
+    "zh-Hant": "波普的研究"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_orientation",
+   "type": "toggle",
+   "default": false,
+   "label": {
+    "en": "Orientation point",
+    "zh-Hans": "定位点",
+    "zh-Hant": "重生點"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_exploit",
+   "type": "toggle",
+   "default": true,
+   "label": {
+    "en": "World Feat",
+    "zh-Hans": "悬赏",
+    "zh-Hant": "懸賞"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_rencontre",
+   "type": "toggle",
+   "default": false,
+   "label": {
+    "en": "Enemy group",
+    "zh-Hans": "敌人群",
+    "zh-Hant": "敵人群"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_ressource",
+   "type": "toggle",
+   "default": false,
+   "label": {
+    "en": "Possible rare resource",
+    "zh-Hans": "可能出现的稀有资源",
+    "zh-Hant": "可能出現的稀有資源"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  },
+  {
+   "id": "cat_soin",
+   "type": "toggle",
+   "default": false,
+   "label": {
+    "en": "Healing item",
+    "zh-Hans": "治疗物品",
+    "zh-Hant": "治療物品"
+   },
+   "description": {
+    "en": "Shows this category on the map, and with RadarPlus on the radar and in the world.",
+    "zh-Hans": "在地图上显示此类别；安装 RadarPlus 后也会显示在雷达和世界中。",
+    "zh-Hant": "在地圖上顯示此類別；安裝 RadarPlus 後也會顯示在雷達和世界中。"
+   }
+  }
+ ]
+}
