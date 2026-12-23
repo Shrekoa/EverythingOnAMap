@@ -12,23 +12,27 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include <mutex>
 #include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-#define VERSION "1.0.0"
+#define VERSION "1.0.1"
 static const char kBundle[] = "coui://base/uiresources/game/ui/globals_island.bundle.js";
 static const char kPrefix[] = "coui://base/__cartecomplete_";
 
 static std::wstring gDir;
-static std::mutex gLogLock, gDataLock;
+// Verrou de Windows : std::mutex ajoutait a la DLL des fonctions de threads (OpenProcess, SetThreadContext...) jamais utilisees. Pour la meme raison, pas de variable
+// « static » a initialiser dans une fonction.
+struct Lock { SRWLOCK l = SRWLOCK_INIT; };
+struct Guard { Lock& k; explicit Guard(Lock& x) : k(x) { AcquireSRWLockExclusive(&k.l); } ~Guard() { ReleaseSRWLockExclusive(&k.l); } Guard(const Guard&) = delete; };
+static Lock gLogLock, gDataLock;
 static std::set<std::string> gFound;
 static int gScriptLogs = 0;
+static std::string lastErr, lastFrom;   // derniere erreur et derniere sauvegarde notees dans le journal
 
 static void Log(const char* fmt, ...) {
-    std::lock_guard<std::mutex> g(gLogLock);
+    Guard g(gLogLock);
     FILE* f = _wfopen((gDir + L"EverythingOnAMap.log").c_str(), L"ab");
     if (!f) return;
     SYSTEMTIME t; GetLocalTime(&t);
@@ -234,7 +238,6 @@ static void NewestSteam(std::wstring steam, std::wstring& dir, std::wstring& fil
     FindClose(h);
 }
 static std::string SaveState(const std::string& known) {
-    static std::string lastErr, lastFrom;
     auto fail = [](const std::string& m) { if (m != lastErr) { lastErr = m; Log("save: %s", m.c_str()); } return std::string("{\"ok\":false}"); };
     LoadKeys(); if (gKeys.empty()) return fail("save_keys.txt missing");
     std::wstring manual = ManualFolder(), dir, best; uint64_t bt = 0;
@@ -284,16 +287,17 @@ static std::string SaveState(const std::string& known) {
 // recherche, puis on propose notre point s'il est plus proche : le glissement et la pose d'un repere restent ceux du jeu.
 struct Snap { ULONGLONG at; float w, h, ui, bx, by; int n; float p[8][2]; };
 static Snap gSnap{};
-static std::mutex gSnapLock;
+static Lock gSnapLock;
 static bool gSnapOn = false;
+static size_t gBusy = 0xe0;                                          // vue : drapeau « pas de recherche » (+0xe8 depuis le jeu 1.5)
 static std::atomic<int> gOffers{0}; static std::atomic<float> gGap{0};   // pour le journal : points proposes, ecart avec le calcul du jeu
 typedef uintptr_t (*NearFn)(void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);
 static NearFn gNear = nullptr;
 static uintptr_t OnNear(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10, void* a11, void* a12, void* a13) {
     uintptr_t r = gNear(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13);
     auto view = (const uint8_t*)a7; auto near_ = (uint8_t*)a13;     // vue : +0x24 position, +0x2c echelle ; resultat : +0x58 cible, +0x60 trouve, +0x64 distance^2
-    Snap s; { std::lock_guard<std::mutex> g(gSnapLock); s = gSnap; }
-    if (!view || !near_ || !s.n || GetTickCount64() - s.at > 300 || view[0xe0]) return r;
+    Snap s; { Guard g(gSnapLock); s = gSnap; }
+    if (!view || !near_ || !s.n || GetTickCount64() - s.at > 300 || view[gBusy]) return r;
     float px, py, k; memcpy(&px, view + 0x24, 4); memcpy(&py, view + 0x28, 4); memcpy(&k, view + 0x2c, 4);
     px *= s.ui / 1080; py *= s.ui / 1080;
     float best = 0.0036f; int hit = -1;                              // 0.06 de l'ecran, la portee du jeu
@@ -341,6 +345,11 @@ static const char* InstallSnap() {
             auto a = Scan(b, *tx, "c5fc118c2430010000c5f877e8????????4881c4500100005bc3");
             auto t = Scan(b, *tx, "4180796000750541c641600148894158c4c17a115964");
             auto c = Scan(b, *tx, "4883ec38803d??????????74??807a600074??80b92801000000" "74??c5fa1005????????c5fa104a64");
+            if (t.empty() && c.empty()) {                          // jeu 1.5 : memes champs, code recompile
+                t = Scan(b, *tx, "807960007504c641600148894158c5fa115964");
+                c = Scan(b, *tx, "4883ec38803d??????????74??807a600074??80b93001000000" "74??c5fa1005????????c5fa104a64");
+                gBusy = 0xe8;
+            }
             if (t.size() != 1 || c.size() != 1) err = "nearest marker search not found (game updated?)";
             else {
                 int hits = 0;
@@ -380,7 +389,8 @@ static const char* InstallSnap() {
 static int Pad(const XINPUT_STATE& s) { return s.Gamepad.wButtons | (s.Gamepad.bLeftTrigger > 100 ? 0x10000 : 0) | (s.Gamepad.bRightTrigger > 100 ? 0x20000 : 0) |
     (s.Gamepad.sThumbRX < -16000 ? 0x40000 : 0) | (s.Gamepad.sThumbRX > 16000 ? 0x80000 : 0); }
 static int PadButtons() {       // boutons XInput (+ 0x10000 L2, 0x20000 R2) ; -1 sans manette
-    static auto get = (DWORD(WINAPI*)(DWORD, XINPUT_STATE*))GetProcAddress(LoadLibraryW(L"xinput1_4.dll"), "XInputGetState");
+    using Get = DWORD(WINAPI*)(DWORD, XINPUT_STATE*); static std::atomic<Get> known{nullptr}; Get get = known.load();
+    if (!get) { get = (Get)GetProcAddress(LoadLibraryW(L"xinput1_4.dll"), "XInputGetState"); known = get; }
     static int pad = -1; static ULONGLONG next = 0; XINPUT_STATE s{};
     if (!get) return -1;
     if (pad >= 0 && get(pad, &s) == ERROR_SUCCESS) return Pad(s);
@@ -398,7 +408,7 @@ static std::string Live(const std::string& q) {
             s.n++; i = p.find(';', i); if (i == std::string::npos) break; i++;
         }
     s.at = GetTickCount64();
-    { std::lock_guard<std::mutex> g(gSnapLock); gSnap = s; }
+    { Guard g(gSnapLock); gSnap = s; }
     HWND w = GetForegroundWindow(); DWORD pid = 0; GetWindowThreadProcessId(w, &pid);
     double mx = -1, my = -1; bool front = pid == GetCurrentProcessId(); POINT c; RECT r;
     if (front && GetCursorPos(&c) && ScreenToClient(w, &c) && GetClientRect(w, &r) && r.right > 0 && r.bottom > 0) { mx = (double)c.x / r.right; my = (double)c.y / r.bottom; }
@@ -417,7 +427,7 @@ static const char* Language(const std::string& v) {
 }
 static std::string Answer(const std::string& path, const std::string& q) {
     if (path == "live__.json") return Live(q);
-    std::lock_guard<std::mutex> g(gDataLock);
+    Guard g(gDataLock);
     if (path == "data__.json") {
         std::string d, l = Language(Param(q, "l"));
         for (std::string f : { l, std::string("en") }) {
@@ -534,7 +544,7 @@ static const char* Install(uint32_t rva) {
 static DWORD WINAPI Start(void*) {
     _wremove((gDir + L"EverythingOnAMap.log").c_str());
     Log("Everything On a Map " VERSION); WriteFolderHelp();
-    { std::lock_guard<std::mutex> g(gDataLock); LoadFound(); }
+    { Guard g(gDataLock); LoadFound(); }
     uint32_t rva = 0; const char* e = FindSlot(rva);
     if (!e) e = Install(rva);
     if (!e) {

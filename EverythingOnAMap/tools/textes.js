@@ -7,7 +7,7 @@ const DONNEES = {
     // ---- noms des categories sans nom dans le jeu
     nom_doc: ['Document', 'Document', 'Dokument', 'Documento', 'Documento', 'Documento', 'Documento', 'Dokument', 'Документ', 'Документ', 'Belge', '文書', '문서', '文件', '文件'],
     nom_audio: ['Audio recording', 'Enregistrement audio', 'Audioaufnahme', 'Grabación de audio', 'Grabación de audio', 'Registrazione audio', 'Gravação de áudio', 'Nagranie audio', 'Аудиозапись', 'Аудіозапис', 'Ses kaydı', '音声記録', '음성 기록', '录音', '錄音'],
-    nom_video: tout('[VIDEO]'),
+    nom_video: ['Video', 'Vidéo', 'Video', 'Vídeo', 'Video', 'Video', 'Vídeo', 'Nagranie', 'Видео', 'Відео', 'Video', '映像', '영상', '视频', '影片'],   // texte du jeu 1.4.1, vide depuis la 1.5
     nom_photo: ['Image', 'Image', 'Bild', 'Imagen', 'Imagen', 'Immagine', 'Imagem', 'Obraz', 'Изображение', 'Зображення', 'Görsel', '画像', '이미지', '图片', '圖片'],
     nom_distributeur: tout('[NARRATIVE_OBJECT_ENEMY_HISS_VENDING_MACHINE]'),
     nom_carnet: ['Sketchbook', 'Carnet à dessin', 'Skizzenbuch', 'Cuaderno de dibujo', 'Cuaderno de dibujo', 'Taccuino da disegno', 'Caderno de esboços', 'Szkicownik', 'Альбом для набросков', 'Альбом для ескізів', 'Çizim defteri', 'スケッチブック', '스케치북', '速写本', '素描本'],

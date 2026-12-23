@@ -1,6 +1,6 @@
 # Everything On a Map
 
-A mod for CONTROL Resonant 1.4.1. It shows 2212 points on the game's own map, with your progress read from your save.
+A mod for CONTROL Resonant 1.5 (version 1.0.0 is the one for 1.4.1). It shows 2212 points on the game's own map, with your progress read from your save.
 What the mod does and how to use it: see `README_PLAYERS.txt`.
 
 **This mod was made with generative AI.** The code was written by Claude (Anthropic). I also use Codex (OpenAI) in my mod projects.
@@ -16,10 +16,10 @@ The only compiled file is `EverythingOnAMap.dll`. It has one source file, `sourc
 g++ -std=c++20 -O2 -shared -static -s -Wall -Wno-cast-function-type -o EverythingOnAMap.dll source/everythingonamap.cpp -ladvapi32
 ```
 
-With this version of the compiler and this exact command (the relative path matters), the result was byte for byte the released DLL of version 1.0.0:
+With this version of the compiler and this exact command (the relative path matters), the result was byte for byte the released DLL of version 1.0.1:
 
 ```
-SHA-256  72fa90116ce3399de5edea30b70b6edd66062b9da90db387498566c75e1cfdd1  EverythingOnAMap.dll
+SHA-256  40900c1d3bf9164a2cef31b9cb57dc68e408ec21a39b6488d2175c835d5bb209  EverythingOnAMap.dll
 ```
 
 ## What the DLL does

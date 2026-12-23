@@ -109,6 +109,7 @@ function entities(b) {
 
 // Le jeu montre deja lui-meme fournisseurs, tableaux des taches, dressings, stations d'energie et noms de lieux : pas ici.
 // [id, cle du texte du jeu, libelle de secours, icone (numero de marqueur du jeu ou svg), couleur, affiche par defaut, motif]
+// (?!.*\/opcon_) : depuis le jeu 1.5, des documents poses dans ces lieux portent aussi un repere ; ce ne sont pas des lieux.
 const L = 'MENU_MAP_LEGEND_', CATS = [
     ['doc', 0, 'nom_doc', 'Icon/ICN_DOCUMENT_COLLECTIBLE', '#ffd34d', 1, /\/opcon_doc_[^/]+$/i],
     ['audio', 0, 'nom_audio', 'Icon/ICN_AUDIO_COLLECTIBLE', '#ff9d3d', 1, /\/opcon_audio(log)?_[^/]+$/i],
@@ -121,12 +122,12 @@ const L = 'MENU_MAP_LEGEND_', CATS = [
     ['tour', L + 'MAPTOWER', 'Tour de cartographie', 13, '#7fd4ff', 1, /\/radio_tower_fbc(?=\/leaf_district_map_marker$)/i],
     ['porte', L + 'ABILITYDOOR', 'Porte à capacité', 0, '#6fe3c0', 1, /\/(ability_obstacle_[^/]+(?=\/leaf_district_map_marker$)|ability_gate_map_marker(_\d+)?$)/i],
     ['arcade', L + 'CHALLENGE', "Borne d'arcade (défi)", 4, '#5ad1ff', 1, /\/challenge_mode_activator_arcade[^/]*(?=\/leaf_district_map_marker$)/i],
-    ['chien', L + 'DOG', 'Chien', 21, '#b4e06a', 1, /\/mini_quests\/mq_03[^/]*(?=\/.*leaf_district_map_marker$)/i],
-    ['polaroid', L + 'POLAROID', 'Appareil photo', 22, '#b4e06a', 1, /\/mini_quests\/mq_01_\d[^/]*(?=\/.*leaf_district_map_marker$)/i],
+    ['chien', L + 'DOG', 'Chien', 21, '#b4e06a', 1, /\/mini_quests\/mq_03[^/]*(?=\/(?!.*\/opcon_).*leaf_district_map_marker$)/i],
+    ['polaroid', L + 'POLAROID', 'Appareil photo', 22, '#b4e06a', 1, /\/mini_quests\/mq_01_\d[^/]*(?=\/(?!.*\/opcon_).*leaf_district_map_marker$)/i],
     ['taxi', L + 'TAXI', 'Taxi', 23, '#b4e06a', 1, /\/mini_quests\/mq_02[^/]*(?=\/.*\/root\/leaf_district_map_marker$)/i],
     ['carnet', 0, 'nom_carnet', 30, '#b4e06a', 1, /\/mini_quests\/mq_08[^/]*(?=\/.*mq_08_sketchbook\/map_marker$)/i],
-    ['essai', L + 'TESTINGFACILITY', "Site d'essai", 25, '#b4e06a', 1, /\/mini_quests\/mq_06[^/]*(?=\/.*leaf_district_map_marker$)/i],
-    ['secret', L + 'SECRET', 'Secret', 8, '#b4e06a', 1, /\/mini_quests\/mq_04[^/]*(?=\/.*leaf_district_map_marker$)/i],
+    ['essai', L + 'TESTINGFACILITY', "Site d'essai", 25, '#b4e06a', 1, /\/mini_quests\/mq_06[^/]*(?=\/(?!.*\/opcon_).*leaf_district_map_marker$)/i],
+    ['secret', L + 'SECRET', 'Secret', 8, '#b4e06a', 1, /\/mini_quests\/mq_04[^/]*(?=\/(?!.*\/opcon_).*leaf_district_map_marker$)/i],
     ['pope', L + 'POPERESEARCH', 'Recherches de Pope', 24, '#b4e06a', 1, /\/pope_research_drop[^/]*(?=\/leaf_district_map_marker$)/i],
     ['capteur', 0, 'nom_capteur', 'Icon/ICN_RADIO_CONVERSATION', '#7fd4ff', 1, /\/radio_tower_fbc\/radar_unit_\d+(?=\/radar_unit_dish_root\/marker_radar_ping$)/i],
     ['objet_dessin', 0, 'nom_objet_dessin', 'Icon/ICN_SPOT', '#b4e06a', 1, /\/mq_08_sketchbook\/carry_objects\/[^/]+\/carry_object$/i],

@@ -1,5 +1,5 @@
-EVERYTHING ON A MAP 1.0.0 - for CONTROL Resonant 1.4.1
-======================================================
+EVERYTHING ON A MAP 1.0.1 - for CONTROL Resonant 1.5 (December 2026 update, game program 0.568.690.9)
+================================================================================================
 
 Shows 2212 points on the game's own map: chests, documents, audio recordings, videos, world feats,
 mini-quests, outfits and artifacts given as rewards, and more. What you have already done is read from your save.
@@ -7,7 +7,7 @@ The positions come from the game's files, not from a website.
 
 
 REQUIREMENTS
-  - CONTROL Resonant 1.4.1.
+  - CONTROL Resonant 1.5. If you are still on 1.4.1, use version 1.0.0 of this mod: its points match your game.
   - f2g DLL Mod Loader (crloader) 1.0.0 or later, not included:
     https://www.nexusmods.com/controlresonant/mods/9
 
@@ -62,19 +62,20 @@ LANGUAGES
   The points and the panel follow the language of the game (all 15), and use English for any other.
   The settings page is in English or Chinese, like Mod Settings Menu itself.
   Names and descriptions come from the game. The other sentences were translated by AI and not checked
-  by native speakers. Corrections are welcome: tools\textes.js
+  by native speakers. Corrections are welcome: tools/textes.js on GitHub (link below).
 
 
 TESTED ON
-  One PC, with one copy of game version 1.4.1. The automatic search for the Steam save folder was tested
+  One PC, with one copy of game version 1.5. The automatic search for the Steam save folder was tested
   on made-up folders only, not on a real Steam installation. If it fails, use save_folder.txt and please say so.
 
 
 AFTER A GAME UPDATE
   If the log says "mod inactive", the mod does nothing until it is updated.
   If it says "crosshair snapping off", everything else works.
-  With Node.js, the points can be read again from your own game. Open a terminal in this folder and give
-  your language (the names of the files in data):  node tools\extraire.js ..\.. en
+  With Node.js, the points can be read again from your own game. Get the folder tools from GitHub (link below),
+  put it in this folder, open a terminal here and give your language (the names of the files in data):
+    node tools\extraire.js ..\.. en
 
 
 UNINSTALL
@@ -99,8 +100,15 @@ MADE WITH GENERATIVE AI
   - The research in the game files, the translations and this text were also done by AI.
   - The author had the idea, directed the work, made the choices and tested the mod in game.
 
-The source code is in the folders source and tools. Its comments are in French.
+The source code is at https://github.com/Shrekoa/EverythingOnAMap - its comments are in French.
 
 
 CHANGELOG
+  1.0.1  For game 1.5.
+         The crosshair snaps to the points again.
+         All points read again from the files of game 1.5: 3 new (2 fast travel doors, 1 small crate),
+         3 removed because they are no longer in the game files, and a few moved by the game.
+         Names and descriptions follow the corrected translations of game 1.5.
+         The DLL no longer contains unused thread functions that the compiler added.
+         The source code is no longer in the archive: it is on GitHub.
   1.0.0  First public release.
